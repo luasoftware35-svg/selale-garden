@@ -282,6 +282,32 @@
       color: var(--muted);
       overflow-wrap: break-word;
     }
+    .item:has(.sizes) { align-items: start; }
+    .item:has(.sizes) .thumb { margin-top: 2px; }
+    .sizes {
+      margin: 8px 0 0;
+      display: grid;
+      gap: 6px;
+    }
+    .size {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 10px;
+    }
+    .size .label {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--forest);
+    }
+    .size .price {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      color: var(--gold);
+      white-space: nowrap;
+    }
 
     .reveal { opacity: 0; transform: translateY(18px); }
     .reveal.in { animation: rise 0.6s cubic-bezier(.16, .84, .32, 1) forwards; }
@@ -324,6 +350,11 @@
         border-bottom: 1px dotted var(--gold);
         transform: translateY(-4px);
       }
+      .size {
+        display: flex;
+        gap: 8px;
+      }
+      .size .label { flex: 0 1 auto; }
     }
 
     @media (min-width: 900px) {
@@ -915,27 +946,67 @@ const MENU = [
     "items": [
       {
         "name": "Saç Kavurma",
-        "desc": "1.5 porsiyon 1.350 ₺",
+        "desc": "",
         "price": "900",
-        "photo": "img/karides.jpg"
+        "photo": "img/karides.jpg",
+        "sizes": [
+          {
+            "label": "Porsiyon",
+            "price": "900"
+          },
+          {
+            "label": "1.5 porsiyon",
+            "price": "1.350"
+          }
+        ]
       },
       {
         "name": "Çoban Kavurma",
-        "desc": "1.5 porsiyon 1.350 ₺",
+        "desc": "",
         "price": "900",
-        "photo": "img/kalamar.jpg"
+        "photo": "img/kalamar.jpg",
+        "sizes": [
+          {
+            "label": "Porsiyon",
+            "price": "900"
+          },
+          {
+            "label": "1.5 porsiyon",
+            "price": "1.350"
+          }
+        ]
       },
       {
         "name": "Tavuk Sote",
-        "desc": "1.5 porsiyon 900 ₺",
+        "desc": "",
         "price": "600",
-        "photo": "img/tavuk.jpg"
+        "photo": "img/tavuk.jpg",
+        "sizes": [
+          {
+            "label": "Porsiyon",
+            "price": "600"
+          },
+          {
+            "label": "1.5 porsiyon",
+            "price": "900"
+          }
+        ]
       },
       {
         "name": "Limonlu Kurban Kavurma",
-        "desc": "1.5 porsiyon 1.425 ₺",
+        "desc": "",
         "price": "950",
-        "photo": "img/sigara.jpg"
+        "photo": "img/sigara.jpg",
+        "sizes": [
+          {
+            "label": "Porsiyon",
+            "price": "950"
+          },
+          {
+            "label": "1.5 porsiyon",
+            "price": "1.425"
+          }
+        ]
       },
       {
         "name": "Kaşarlı Mantar",
@@ -957,7 +1028,7 @@ const MENU = [
       },
       {
         "name": "Paçanga Böreği",
-        "desc": "Adet",
+        "desc": "",
         "price": "150",
         "photo": "img/pacanga.jpg"
       },
@@ -1006,57 +1077,147 @@ const MENU = [
     "items": [
       {
         "name": "Çoban Salata",
-        "desc": "Büyük 200 ₺",
+        "desc": "",
         "price": "100",
-        "photo": "img/roka.jpg"
+        "photo": "img/roka.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "100"
+          },
+          {
+            "label": "Büyük",
+            "price": "200"
+          }
+        ]
       },
       {
         "name": "Mevsim Salata",
-        "desc": "Büyük 200 ₺",
+        "desc": "",
         "price": "100",
-        "photo": "img/bahce.jpg"
+        "photo": "img/bahce.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "100"
+          },
+          {
+            "label": "Büyük",
+            "price": "200"
+          }
+        ]
       },
       {
         "name": "Kaşık Salata",
-        "desc": "Büyük 250 ₺",
+        "desc": "",
         "price": "100",
-        "photo": "img/enginar.jpg"
+        "photo": "img/enginar.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "100"
+          },
+          {
+            "label": "Büyük",
+            "price": "250"
+          }
+        ]
       },
       {
         "name": "Gavurdağı Salata",
-        "desc": "Büyük 250 ₺",
+        "desc": "",
         "price": "100",
-        "photo": "img/roka.jpg"
+        "photo": "img/roka.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "100"
+          },
+          {
+            "label": "Büyük",
+            "price": "250"
+          }
+        ]
       },
       {
         "name": "Yeşil Salata",
-        "desc": "Büyük 200 ₺",
+        "desc": "",
         "price": "100",
-        "photo": "img/bahce.jpg"
+        "photo": "img/bahce.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "100"
+          },
+          {
+            "label": "Büyük",
+            "price": "200"
+          }
+        ]
       },
       {
         "name": "Roka Salatası",
-        "desc": "Büyük 200 ₺",
+        "desc": "",
         "price": "100",
-        "photo": "img/roka.jpg"
+        "photo": "img/roka.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "100"
+          },
+          {
+            "label": "Büyük",
+            "price": "200"
+          }
+        ]
       },
       {
         "name": "Peynirli Roka Salatası",
-        "desc": "Büyük 300 ₺",
+        "desc": "",
         "price": "150",
-        "photo": "img/roka.jpg"
+        "photo": "img/roka.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "150"
+          },
+          {
+            "label": "Büyük",
+            "price": "300"
+          }
+        ]
       },
       {
         "name": "İstanbul Salatası",
-        "desc": "Büyük 250 ₺",
+        "desc": "",
         "price": "100",
-        "photo": "img/bahce.jpg"
+        "photo": "img/bahce.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "100"
+          },
+          {
+            "label": "Büyük",
+            "price": "250"
+          }
+        ]
       },
       {
         "name": "Yeşillik Tabağı",
-        "desc": "Büyük 300 ₺",
+        "desc": "",
         "price": "150",
-        "photo": "img/enginar.jpg"
+        "photo": "img/enginar.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "150"
+          },
+          {
+            "label": "Büyük",
+            "price": "300"
+          }
+        ]
       }
     ]
   },
@@ -1068,9 +1229,27 @@ const MENU = [
       "tag": "Evin kebabı",
       "name": "Denizli Kebabı",
       "note": "",
-      "desc": "2 kişilik 1.400 ₺ · 3 kişilik 2.100 ₺ · 4 kişilik 2.800 ₺",
+      "desc": "",
       "price": "750",
-      "photo": "img/karisik.jpg"
+      "photo": "img/karisik.jpg",
+      "sizes": [
+        {
+          "label": "1 kişilik",
+          "price": "750"
+        },
+        {
+          "label": "2 kişilik",
+          "price": "1.400"
+        },
+        {
+          "label": "3 kişilik",
+          "price": "2.100"
+        },
+        {
+          "label": "4 kişilik",
+          "price": "2.800"
+        }
+      ]
     },
     "groups": [
       {
@@ -1078,75 +1257,195 @@ const MENU = [
         "items": [
           {
             "name": "Adana",
-            "desc": "1.5 porsiyon 1.050 ₺",
+            "desc": "",
             "price": "700",
-            "photo": "img/adana.jpg"
+            "photo": "img/adana.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "700"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.050"
+              }
+            ]
           },
           {
             "name": "Urfa",
-            "desc": "1.5 porsiyon 1.050 ₺",
+            "desc": "",
             "price": "700",
-            "photo": "img/adana.jpg"
+            "photo": "img/adana.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "700"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.050"
+              }
+            ]
           },
           {
             "name": "Köfte",
-            "desc": "1.5 porsiyon 900 ₺",
+            "desc": "",
             "price": "600",
-            "photo": "img/kofte.jpg"
+            "photo": "img/kofte.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "600"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "900"
+              }
+            ]
           },
           {
             "name": "Çöp Şiş",
-            "desc": "1.5 porsiyon 975 ₺",
+            "desc": "",
             "price": "650",
-            "photo": "img/kuzu.jpg"
+            "photo": "img/kuzu.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "650"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "975"
+              }
+            ]
           },
           {
             "name": "Kuzu Pirzola",
-            "desc": "1.5 porsiyon 1.425 ₺",
+            "desc": "",
             "price": "950",
-            "photo": "img/pirzola.jpg"
+            "photo": "img/pirzola.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "950"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.425"
+              }
+            ]
           },
           {
             "name": "Böbrek Yatağı",
-            "desc": "1.5 porsiyon 1.050 ₺",
+            "desc": "",
             "price": "700",
-            "photo": "img/kuzu.jpg"
+            "photo": "img/kuzu.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "700"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.050"
+              }
+            ]
           },
           {
             "name": "Kuzu Külbastı",
-            "desc": "1.5 porsiyon 1.350 ₺",
+            "desc": "",
             "price": "900",
-            "photo": "img/kuzu.jpg"
+            "photo": "img/kuzu.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "900"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.350"
+              }
+            ]
           },
           {
             "name": "Antrikot",
-            "desc": "1.5 porsiyon 1.350 ₺",
+            "desc": "",
             "price": "900",
-            "photo": "img/antrikot.jpg"
+            "photo": "img/antrikot.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "900"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.350"
+              }
+            ]
           },
           {
             "name": "Küşleme",
-            "desc": "1.5 porsiyon 1.200 ₺",
+            "desc": "",
             "price": "800",
-            "photo": "img/kuzu.jpg"
+            "photo": "img/kuzu.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "800"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.200"
+              }
+            ]
           },
           {
             "name": "Beyti Sarma",
-            "desc": "1.5 porsiyon 1.125 ₺",
+            "desc": "",
             "price": "750",
-            "photo": "img/adana.jpg"
+            "photo": "img/adana.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "750"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.125"
+              }
+            ]
           },
           {
             "name": "Dana Bonfile",
-            "desc": "1.5 porsiyon 1.200 ₺",
+            "desc": "",
             "price": "800",
-            "photo": "img/antrikot.jpg"
+            "photo": "img/antrikot.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "800"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.200"
+              }
+            ]
           },
           {
             "name": "Kuzu Şiş",
-            "desc": "1.5 porsiyon 1.200 ₺",
+            "desc": "",
             "price": "800",
-            "photo": "img/kuzu.jpg"
+            "photo": "img/kuzu.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "800"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "1.200"
+              }
+            ]
           }
         ]
       },
@@ -1155,27 +1454,67 @@ const MENU = [
         "items": [
           {
             "name": "Tavuk Şiş",
-            "desc": "1.5 porsiyon 900 ₺",
+            "desc": "",
             "price": "600",
-            "photo": "img/tavuk.jpg"
+            "photo": "img/tavuk.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "600"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "900"
+              }
+            ]
           },
           {
             "name": "Tavuk Kanat",
-            "desc": "1.5 porsiyon 975 ₺",
+            "desc": "",
             "price": "650",
-            "photo": "img/tavuk.jpg"
+            "photo": "img/tavuk.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "650"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "975"
+              }
+            ]
           },
           {
             "name": "İstanbul Kanat",
-            "desc": "1.5 porsiyon 975 ₺",
+            "desc": "",
             "price": "650",
-            "photo": "img/tavuk.jpg"
+            "photo": "img/tavuk.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "650"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "975"
+              }
+            ]
           },
           {
             "name": "Tavuk Pirzola",
-            "desc": "1.5 porsiyon 900 ₺",
+            "desc": "",
             "price": "600",
-            "photo": "img/tavuk.jpg"
+            "photo": "img/tavuk.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "600"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "900"
+              }
+            ]
           }
         ]
       }
@@ -1232,9 +1571,23 @@ const MENU = [
           },
           {
             "name": "Sıcak Helva",
-            "desc": "1.5 porsiyon 300 ₺",
+            "desc": "",
             "price": "200",
-            "photo": "img/sufle.jpg"
+            "photo": "img/sufle.jpg",
+            "sizes": [
+              {
+                "label": "Porsiyon",
+                "price": "200"
+              },
+              {
+                "label": "1.5 porsiyon",
+                "price": "300"
+              },
+              {
+                "label": "2 porsiyon",
+                "price": "400"
+              }
+            ]
           }
         ]
       },
@@ -1267,9 +1620,19 @@ const MENU = [
           },
           {
             "name": "Meyve Tabağı",
-            "desc": "Büyük 400 ₺",
+            "desc": "",
             "price": "300",
-            "photo": "img/limonata.jpg"
+            "photo": "img/limonata.jpg",
+            "sizes": [
+              {
+                "label": "Küçük",
+                "price": "300"
+              },
+              {
+                "label": "Büyük",
+                "price": "400"
+              }
+            ]
           }
         ]
       }
@@ -1282,9 +1645,19 @@ const MENU = [
     "items": [
       {
         "name": "Nar Suyu",
-        "desc": "Litre 400 ₺",
+        "desc": "",
         "price": "200",
-        "photo": "img/limonata.jpg"
+        "photo": "img/limonata.jpg",
+        "sizes": [
+          {
+            "label": "Bardak",
+            "price": "200"
+          },
+          {
+            "label": "Litre",
+            "price": "400"
+          }
+        ]
       },
       {
         "name": "Ayran",
@@ -1318,15 +1691,35 @@ const MENU = [
       },
       {
         "name": "Su",
-        "desc": "Litre 100 ₺",
+        "desc": "",
         "price": "50",
-        "photo": "img/su.jpg"
+        "photo": "img/su.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "50"
+          },
+          {
+            "label": "Büyük",
+            "price": "100"
+          }
+        ]
       },
       {
         "name": "Şalgam",
-        "desc": "Litre 300 ₺",
+        "desc": "",
         "price": "150",
-        "photo": "img/maden.jpg"
+        "photo": "img/maden.jpg",
+        "sizes": [
+          {
+            "label": "Bardak",
+            "price": "150"
+          },
+          {
+            "label": "Litre",
+            "price": "300"
+          }
+        ]
       },
       {
         "name": "Fanta",
@@ -1354,9 +1747,19 @@ const MENU = [
       },
       {
         "name": "Red Bull",
-        "desc": "Büyük 300 ₺",
+        "desc": "",
         "price": "200",
-        "photo": "img/maden.jpg"
+        "photo": "img/maden.jpg",
+        "sizes": [
+          {
+            "label": "Küçük",
+            "price": "200"
+          },
+          {
+            "label": "Büyük",
+            "price": "300"
+          }
+        ]
       },
       {
         "name": "Sıkma Portakal",
@@ -1374,9 +1777,27 @@ const MENU = [
       "tag": "Klasik",
       "name": "Yeni Rakı",
       "note": "",
-      "desc": "Tek · duble 600 ₺ · 35 cl 1.100 ₺ · 50 cl 1.900 ₺",
+      "desc": "",
       "price": "400",
-      "photo": "img/raki.jpg"
+      "photo": "img/raki.jpg",
+      "sizes": [
+        {
+          "label": "Tek",
+          "price": "400"
+        },
+        {
+          "label": "Duble",
+          "price": "600"
+        },
+        {
+          "label": "35 cl",
+          "price": "1.100"
+        },
+        {
+          "label": "50 cl",
+          "price": "1.900"
+        }
+      ]
     },
     "groups": [
       {
@@ -1384,21 +1805,75 @@ const MENU = [
         "items": [
           {
             "name": "Efe Gold",
-            "desc": "Duble · 35 cl 1.900 ₺ · 50 cl 2.400 ₺ · 70 cl 2.900 ₺",
+            "desc": "",
             "price": "1.100",
-            "photo": "img/raki.jpg"
+            "photo": "img/raki.jpg",
+            "sizes": [
+              {
+                "label": "Duble",
+                "price": "1.100"
+              },
+              {
+                "label": "35 cl",
+                "price": "1.900"
+              },
+              {
+                "label": "50 cl",
+                "price": "2.400"
+              },
+              {
+                "label": "70 cl",
+                "price": "2.900"
+              }
+            ]
           },
           {
             "name": "Beylerbeyi Göbek",
-            "desc": "Duble · 35 cl 1.900 ₺ · 50 cl 2.400 ₺ · 70 cl 2.900 ₺",
+            "desc": "",
             "price": "1.100",
-            "photo": "img/raki3.jpg"
+            "photo": "img/raki3.jpg",
+            "sizes": [
+              {
+                "label": "Duble",
+                "price": "1.100"
+              },
+              {
+                "label": "35 cl",
+                "price": "1.900"
+              },
+              {
+                "label": "50 cl",
+                "price": "2.400"
+              },
+              {
+                "label": "70 cl",
+                "price": "2.900"
+              }
+            ]
           },
           {
             "name": "Tekirdağ Altın Seri",
-            "desc": "Duble · 35 cl 1.900 ₺ · 50 cl 2.400 ₺ · 70 cl 2.900 ₺",
+            "desc": "",
             "price": "1.100",
-            "photo": "img/raki2.jpg"
+            "photo": "img/raki2.jpg",
+            "sizes": [
+              {
+                "label": "Duble",
+                "price": "1.100"
+              },
+              {
+                "label": "35 cl",
+                "price": "1.900"
+              },
+              {
+                "label": "50 cl",
+                "price": "2.400"
+              },
+              {
+                "label": "70 cl",
+                "price": "2.900"
+              }
+            ]
           }
         ]
       },
@@ -1532,13 +2007,28 @@ const MENU = [
       row.appendChild(thumb);
       const body = el("div", "body");
       if (feature && item.tag) body.appendChild(el("p", "tag", item.tag));
+      const sizes = item.sizes;
       const line = el("div", "line");
       line.appendChild(el("h3", null, item.name));
-      line.appendChild(el("span", "dots"));
-      line.appendChild(el("p", "price", priceLabel(item.price)));
+      if (!sizes || !sizes.length) {
+        line.appendChild(el("span", "dots"));
+        line.appendChild(el("p", "price", priceLabel(item.price)));
+      }
       body.appendChild(line);
-      const note = [item.note, item.desc].filter(Boolean).join(" · ");
-      if (note) body.appendChild(el("p", "desc", note));
+      if (sizes && sizes.length) {
+        const list = el("div", "sizes");
+        sizes.forEach((size) => {
+          const row = el("div", "size");
+          row.appendChild(el("span", "label", size.label));
+          row.appendChild(el("span", "dots"));
+          row.appendChild(el("p", "price", priceLabel(size.price)));
+          list.appendChild(row);
+        });
+        body.appendChild(list);
+      } else {
+        const note = [item.note, item.desc].filter(Boolean).join(" · ");
+        if (note) body.appendChild(el("p", "desc", note));
+      }
       row.appendChild(body);
       section.appendChild(row);
     }
