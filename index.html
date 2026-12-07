@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1A14">
+  <title>Şelale Garden — Menü</title>
+  <style>
+    @font-face {
+      font-family: "Amsi Pro";
+      src: url("fonts/AmsiPro-Light.otf") format("opentype");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Amsi Pro";
+      src: url("fonts/AmsiPro-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Amsi Pro";
+      src: url("fonts/AmsiPro-SemiBold.otf") format("opentype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --night: #0A1A14;
+      --forest: #0F2B22;
+      --gold: #C9A66B;
+      --champagne: #EBD6A2;
+      --bone: #F5EFE0;
+      --copper: #A8683F;
+      --muted: #5e6860;
+      --line: rgba(15, 43, 34, 0.12);
+      --sans: "Amsi Pro", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bone);
+      color: var(--forest);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .mast {
+      padding: calc(22px + env(safe-area-inset-top)) 24px 6px;
+      text-align: center;
+    }
+    h1 { margin: 0; }
+    .logo {
+      width: 168px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .hours {
+      margin: 10px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .sheet { background: var(--bone); min-height: 40svh; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      padding: 0 12px;
+      background: color-mix(in srgb, var(--bone) 92%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 14px 12px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+    }
+    .nav button[aria-current="true"] {
+      color: var(--forest);
+      border-bottom-color: var(--gold);
+    }
+
+    .section { padding: 34px 24px 6px; scroll-margin-top: 56px; }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-head i {
+      display: block;
+      width: 42px;
+      height: 1px;
+      margin: 10px 0 8px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    .section-head.in i { animation: rule 0.55s ease forwards; }
+    @keyframes rule { to { transform: scaleX(1); } }
+    .section-head p {
+      margin: 0 0 18px;
+      font-weight: 300;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      color: var(--forest);
+    }
+
+    .featured {
+      position: relative;
+      margin: 0 0 8px;
+      padding: 26px 20px 18px;
+      background: var(--forest);
+      color: var(--bone);
+    }
+    .featured::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 166, 107, 0.85);
+      pointer-events: none;
+    }
+    .featured .tag {
+      margin: 0 0 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+    .featured h3 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.65rem;
+      line-height: 1.05;
+    }
+    .featured .blurb {
+      margin: 10px 0 0;
+      max-width: 36em;
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: rgba(245, 239, 224, 0.78);
+    }
+    .featured .price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(201, 166, 107, 0.4);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--champagne);
+    }
+    .featured .price b {
+      font-weight: 600;
+      font-size: 1.7rem;
+      letter-spacing: 0;
+      color: var(--gold);
+    }
+
+    .group {
+      margin: 26px 0 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .item.feature { grid-template-columns: 76px minmax(0, 1fr); }
+    .thumb {
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      background: #e6dfd2;
+    }
+    .item.feature .thumb { width: 76px; height: 76px; }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+    }
+    .item.in .thumb img { animation: settle 1.15s ease forwards; }
+    @keyframes settle {
+      from { transform: scale(1.16); }
+      to { transform: scale(1); }
+    }
+    .item .tag {
+      margin: 0 0 2px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .line h3 {
+      margin: 0;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .dots {
+      flex: 1;
+      min-width: 16px;
+      border-bottom: 1px dotted var(--gold);
+      transform: translateY(-4px);
+    }
+    .line .price {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .item .desc {
+      margin: 4px 0 0;
+      max-width: 34em;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .reveal { opacity: 0; transform: translateY(18px); }
+    .reveal.in { animation: rise 0.6s cubic-bezier(.16, .84, .32, 1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    .foot { padding: 48px 24px calc(32px + env(safe-area-inset-bottom)); }
+    .foot img { width: 168px; height: auto; margin-bottom: 18px; }
+    .rule {
+      width: 36px;
+      height: 1px;
+      margin-bottom: 16px;
+      background: var(--gold);
+    }
+    .foot p {
+      margin: 8px 0 0;
+      max-width: 26em;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+    .foot a {
+      color: var(--forest);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+    }
+    .note { color: var(--copper); }
+
+    @media (min-width: 900px) {
+      body { background: var(--night); }
+      .page {
+        max-width: 720px;
+        margin: 0 auto;
+        min-height: 100svh;
+        background: var(--bone);
+      }
+      .nav { padding-left: 28px; padding-right: 28px; }
+      .section, .foot { padding-left: 40px; padding-right: 40px; }
+    }
+
+    .opening {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: var(--night);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    body.opening-on { overflow: hidden; }
+    .opening.done { animation: lift 0.75s ease forwards; }
+    @keyframes lift { to { transform: translateY(-105%); } }
+
+    .falls, .arch-water { position: absolute; inset: 0; pointer-events: none; }
+    .falls span, .arch-water span {
+      position: absolute;
+      top: -50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--champagne), transparent);
+      animation: cascade linear infinite;
+    }
+    @keyframes cascade {
+      from { transform: translateY(0); }
+      to { transform: translateY(460%); }
+    }
+    .opening-mark {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(72vw, 320px);
+    }
+    .arch-wrap { position: relative; width: 132px; }
+    .opening-arch { width: 100%; height: auto; }
+    .arch-water {
+      left: 24%;
+      right: 24%;
+      top: 22%;
+      bottom: 6%;
+      overflow: hidden;
+    }
+    .opening-logo {
+      width: 100%;
+      height: auto;
+      margin-top: 28px;
+      opacity: 0;
+      animation: appear 0.7s ease 0.65s forwards;
+    }
+    @keyframes appear { to { opacity: 1; } }
+    .opening-skip {
+      position: absolute;
+      right: 20px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 2;
+      min-height: 44px;
+      color: var(--champagne);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .thumb img { opacity: 1; transform: none; animation: none; }
+      .section-head i { transform: none; }
+      .opening { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="opening" id="opening">
+    <div class="falls" aria-hidden="true"></div>
+    <div class="opening-mark">
+      <div class="arch-wrap">
+        <img class="opening-arch" src="emblem-gold.png" alt="">
+        <div class="arch-water" aria-hidden="true"></div>
+      </div>
+      <img class="opening-logo" src="logo-gold.png" alt="Şelale Garden">
+    </div>
+    <button class="opening-skip" type="button" id="opening-skip">Geç</button>
+  </div>
+  <div class="page">
+    <header class="mast">
+      <h1>
+        <img class="logo" src="logo-forest.png" alt="Şelale Garden">
+      </h1>
+      <p class="hours">Her gün 08:00 — 00:00</p>
+    </header>
+
+    <main class="sheet">
+      <div class="menu-wrap">
+        <nav class="nav" id="nav" aria-label="Menü kategorileri"></nav>
+        <div id="menu"></div>
+        <footer class="foot">
+          <img src="logo-forest.png" alt="">
+          <div class="rule"></div>
+          <p>Marina Yanı, Dolgu Alanı No:1, Tuzla<br>Siparişinizi garsonumuza söylemeniz yeterli.</p>
+          <p class="note">Örnek menü. Fiyatlar mutfak listesiyle güncellenecek.</p>
+          <p><a href="tel:+902164462778">0216 446 27 78</a></p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById("opening");
+      if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (root) root.remove();
+        return;
+      }
+      document.body.classList.add("opening-on");
+      var falls = root.querySelector(".falls");
+      for (var i = 0; i < 26; i++) {
+        var strand = document.createElement("span");
+        strand.style.left = (Math.random() * 100) + "%";
+        strand.style.height = (16 + Math.random() * 30) + "%";
+        strand.style.animationDuration = (0.9 + Math.random() * 1.5) + "s";
+        strand.style.animationDelay = (-Math.random() * 1.8) + "s";
+        strand.style.opacity = (0.15 + Math.random() * 0.5).toFixed(2);
+        falls.appendChild(strand);
+      }
+      var inner = root.querySelector(".arch-water");
+      for (var j = 0; j < 7; j++) {
+        var drop = document.createElement("span");
+        drop.style.left = (8 + j * 13) + "%";
+        drop.style.height = (30 + (j % 3) * 12) + "%";
+        drop.style.animationDuration = (0.55 + (j % 4) * 0.18) + "s";
+        drop.style.animationDelay = (-j * 0.12) + "s";
+        drop.style.opacity = "0.85";
+        inner.appendChild(drop);
+      }
+      var closed = false;
+      function closeOpening() {
+        if (closed) return;
+        closed = true;
+        root.classList.add("done");
+      }
+      root.addEventListener("animationend", function (event) {
+        if (event.target !== root) return;
+        document.body.classList.remove("opening-on");
+        root.remove();
+      });
+      document.getElementById("opening-skip").addEventListener("click", function (event) {
+        event.stopPropagation();
+        closeOpening();
+      });
+      root.addEventListener("click", closeOpening);
+      setTimeout(closeOpening, 2600);
+    })();
+  </script>
+  <script>
+    /* Ürün ve fiyatları buradan değiştirin. price metin olarak kalsın: "1.450" */
+    const SAMPLE = true;
+
+const MENU = [
+      {
+        id: "kahvalti",
+        title: "Kahvaltı",
+        kicker: "Sabahın uzun hali",
+        featured: {
+          tag: "Evin klasiği",
+          name: "Serpme Kahvaltı",
+          note: "İki kişilik",
+          desc: "Ezine, tulum ve eski kaşar, zeytin, bal kaymak, menemen, sıcak börek. Demlikte çay.",
+          price: "1.650"
+        },
+        items: [
+          { name: "Köy Kahvaltısı", desc: "Kişi başı. Peynir, zeytin, bal kaymak, yumurta", price: "720" },
+          { name: "Menemen", desc: "Domates, biber, tereyağı, köy ekmeği", price: "340" },
+          { name: "Sucuklu Yumurta", desc: "Sahanda, iki yumurta", price: "360" },
+          { name: "Sahanda Yumurta", desc: "Tereyağında", price: "290" },
+          { name: "Peynirli Gözleme", desc: "İnce açılmış, sahandan", price: "280" },
+          { name: "Omlet", desc: "Kaşarlı veya mantarlı", price: "310" }
+        ]
+      },
+      {
+        id: "baslangic",
+        title: "Başlangıç",
+        kicker: "Masaya ilk",
+        featured: {
+          tag: "Paylaşmalık",
+          name: "Bahçe Tabağı",
+          note: "İki üç kişi",
+          desc: "Ezine, tulum, eski kaşar, zeytin çeşitleri ve petek bal.",
+          price: "520"
+        },
+        groups: [
+          {
+            title: "Soğuk",
+            items: [
+              { name: "Zeytinyağlı Enginar", desc: "Fava ve dereotu ile", price: "340" },
+              { name: "Haydari", desc: "Süzme yoğurt, dereotu, ceviz", price: "190" },
+              { name: "Atom", desc: "Cevizli ezme, isot yağı", price: "200" },
+              { name: "Roka Salatası", desc: "Parmesan, ceviz, nar ekşisi", price: "380" }
+            ]
+          },
+          {
+            title: "Sıcak",
+            items: [
+              { name: "Mercimek Çorbası", desc: "Kıtır ekmek, tereyağı", price: "220" },
+              { name: "Sigara Böreği", desc: "Altı adet, yoğurtla", price: "260" },
+              { name: "Paçanga Böreği", desc: "Pastırmalı, dört adet", price: "290" },
+              { name: "Kalamar Tava", desc: "Limon ve tarator ile", price: "560" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "izgara",
+        title: "Izgara",
+        kicker: "Közde",
+        featured: {
+          tag: "Ateşten",
+          name: "Kuzu Şiş",
+          note: "Pilav ve köz sebze ile",
+          desc: "Marine kuzu, közde. Yanında pilav, lavaş ve közlenmiş biber.",
+          price: "940"
+        },
+        items: [
+          { name: "Izgara Köfte", desc: "Elde yoğrulmuş, köz soğan", price: "580" },
+          { name: "Beğendili Köfte", desc: "Köz patlıcan beğendi üzerinde", price: "640" },
+          { name: "Adana", desc: "Acılı kıyma, lavaş, sumak soğan", price: "720" },
+          { name: "Tavuk Izgara", desc: "Pirzola, pilav ve salata", price: "660" },
+          { name: "Kuzu Pirzola", desc: "Üç kemik, patates ve roka", price: "1.240" },
+          { name: "Antrikot", desc: "300 gram, köz sebze", price: "1.480" },
+          { name: "Karışık Izgara", desc: "İki kişilik. Şiş, köfte, tavuk", price: "1.720" }
+        ]
+      },
+      {
+        id: "deniz",
+        title: "Deniz",
+        kicker: "Marinadan",
+        featured: {
+          tag: "Günün ızgarası",
+          name: "Izgara Levrek",
+          note: "Bütün, kişi başı",
+          desc: "Zeytinyağı ve kekikle. Yanında roka ve limon.",
+          price: "980"
+        },
+        items: [
+          { name: "Izgara Çupra", desc: "Bütün, roka ve soğan salatası", price: "920" },
+          { name: "Izgara Somon", desc: "Dereotu, limon, mevsim yeşilliği", price: "890" },
+          { name: "Jumbo Karides", desc: "Sarımsak tereyağı, dört adet", price: "1.180" }
+        ]
+      },
+      {
+        id: "tatli",
+        title: "Tatlı",
+        kicker: "Kapanış",
+        featured: {
+          tag: "Sıcak",
+          name: "Künefe",
+          note: "Antep fıstığı ile",
+          desc: "Tel kadayıf, hatay peyniri. Şerbeti kıvamında, sıcak servis.",
+          price: "380"
+        },
+        items: [
+          { name: "Fırın Sütlaç", desc: "Tarçınla", price: "190" },
+          { name: "Fıstıklı Baklava", desc: "Üç dilim", price: "290" },
+          { name: "San Sebastian", desc: "Yanık cheesecake", price: "340" },
+          { name: "Çikolatalı Sufle", desc: "Sıcak, vanilyalı dondurma ile", price: "360" }
+        ]
+      },
+      {
+        id: "icecek",
+        title: "İçecek",
+        kicker: "Alkolsüz",
+        featured: {
+          tag: "Ev yapımı",
+          name: "Limonata",
+          note: "Nane ile",
+          desc: "Taze sıkılmış limon, az şeker, bahçeden nane.",
+          price: "150"
+        },
+        groups: [
+          {
+            title: "Sıcak",
+            items: [
+              { name: "Çay", desc: "İnce belli, demlikte", price: "70" },
+              { name: "Türk Kahvesi", desc: "Lokumla", price: "100" },
+              { name: "Filtre Kahve", desc: "Taze demlenir", price: "130" },
+              { name: "Espresso", desc: "Tek shot", price: "95" },
+              { name: "Cappuccino", desc: "", price: "145" }
+            ]
+          },
+          {
+            title: "Soğuk",
+            items: [
+              { name: "Taze Portakal", desc: "Bardakta sıkılır", price: "170" },
+              { name: "Ayran", desc: "Köpüklü", price: "80" },
+              { name: "Maden Suyu", desc: "Sade veya meyveli", price: "55" },
+              { name: "Su", desc: "Şişe", price: "45" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "bar",
+        title: "Bar",
+        kicker: "Akşam",
+        featured: {
+          tag: "Evin imzası",
+          name: "Bahçe Spritz",
+          note: "Gün batımı",
+          desc: "Aperol, köpüklü şarap, soda ve portakal kabuğu.",
+          price: "460"
+        },
+        groups: [
+          {
+            title: "Kokteyl",
+            items: [
+              { name: "Aperol Spritz", desc: "Aperol, prosecco, soda", price: "440" },
+              { name: "Negroni", desc: "Cin, Campari, kırmızı vermut", price: "480" },
+              { name: "Gin Tonik", desc: "Salatalık ve karabiber", price: "420" },
+              { name: "Whiskey Sour", desc: "Bourbon, limon, köpük", price: "460" },
+              { name: "Espresso Martini", desc: "Votka, espresso, kahve likörü", price: "480" },
+              { name: "Mojito", desc: "Beyaz rom, nane, lime", price: "440" }
+            ]
+          },
+          {
+            title: "Rakı",
+            items: [
+              { name: "Yeni Rakı", desc: "Tek · duble 420", price: "280" },
+              { name: "Tekirdağ Altın Seri", desc: "Tek · duble 520", price: "340" },
+              { name: "Beylerbeyi Göbek", desc: "Tek · duble 540", price: "360" }
+            ]
+          },
+          {
+            title: "Bira",
+            items: [
+              { name: "Efes Pilsen", desc: "33 cl", price: "190" },
+              { name: "Efes Malt", desc: "50 cl", price: "210" },
+              { name: "Bomonti Filtresiz", desc: "50 cl", price: "220" },
+              { name: "Corona", desc: "35 cl", price: "250" }
+            ]
+          },
+          {
+            title: "Şarap",
+            items: [
+              { name: "Narince", desc: "Beyaz · kadeh · şişe 1.450", price: "320" },
+              { name: "Sauvignon Blanc", desc: "Beyaz · kadeh · şişe 1.650", price: "360" },
+              { name: "Çalkarası", desc: "Roze · kadeh · şişe 1.350", price: "300" },
+              { name: "Kalecik Karası", desc: "Kırmızı · kadeh · şişe 1.550", price: "340" },
+              { name: "Öküzgözü & Boğazkere", desc: "Kırmızı · kadeh · şişe 1.750", price: "380" },
+              { name: "Köpüklü", desc: "Şişe", price: "1.650" }
+            ]
+          }
+        ]
+      }
+    ];
+
+
+    const nav = document.getElementById("nav");
+    const root = document.getElementById("menu");
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function priceLabel(value) {
+      return value + " ₺";
+    }
+
+    const PHOTO = {
+      "Serpme Kahvaltı": "img/serpme.jpg",
+      "Köy Kahvaltısı": "img/koy.jpg",
+      "Menemen": "img/menemen.jpg",
+      "Sucuklu Yumurta": "img/sucuk.jpg",
+      "Sahanda Yumurta": "img/sahanda.jpg",
+      "Peynirli Gözleme": "img/gozleme.jpg",
+      "Omlet": "img/omlet.jpg",
+      "Bahçe Tabağı": "img/bahce.jpg",
+      "Zeytinyağlı Enginar": "img/enginar.jpg",
+      "Haydari": "img/haydari.jpg",
+      "Atom": "img/atom.jpg",
+      "Roka Salatası": "img/roka.jpg",
+      "Mercimek Çorbası": "img/mercimek.jpg",
+      "Sigara Böreği": "img/sigara.jpg",
+      "Paçanga Böreği": "img/pacanga.jpg",
+      "Kalamar Tava": "img/kalamar.jpg",
+      "Kuzu Şiş": "img/kuzu.jpg",
+      "Izgara Köfte": "img/kofte.jpg",
+      "Beğendili Köfte": "img/kofte.jpg",
+      "Adana": "img/adana.jpg",
+      "Tavuk Izgara": "img/tavuk.jpg",
+      "Kuzu Pirzola": "img/pirzola.jpg",
+      "Antrikot": "img/antrikot.jpg",
+      "Karışık Izgara": "img/karisik.jpg",
+      "Izgara Levrek": "img/levrek.jpg",
+      "Izgara Çupra": "img/cupra.jpg",
+      "Izgara Somon": "img/somon.jpg",
+      "Jumbo Karides": "img/karides.jpg",
+      "Künefe": "img/kunefe.jpg",
+      "Fırın Sütlaç": "img/sutlac.jpg",
+      "Fıstıklı Baklava": "img/baklava.jpg",
+      "San Sebastian": "img/san.jpg",
+      "Çikolatalı Sufle": "img/sufle.jpg",
+      "Limonata": "img/limonata.jpg",
+      "Çay": "img/cay.jpg",
+      "Türk Kahvesi": "img/turk.jpg",
+      "Filtre Kahve": "img/filtre.jpg",
+      "Espresso": "img/espresso.jpg",
+      "Cappuccino": "img/cappuccino.jpg",
+      "Taze Portakal": "img/portakal.jpg",
+      "Ayran": "img/ayran.jpg",
+      "Maden Suyu": "img/maden.jpg",
+      "Su": "img/su.jpg",
+      "Bahçe Spritz": "img/spritz.jpg",
+      "Aperol Spritz": "img/spritz.jpg",
+      "Negroni": "img/negroni.jpg",
+      "Gin Tonik": "img/gin.jpg",
+      "Whiskey Sour": "img/sour.jpg",
+      "Espresso Martini": "img/emartini.jpg",
+      "Mojito": "img/mojito.jpg",
+      "Yeni Rakı": "img/raki.jpg",
+      "Tekirdağ Altın Seri": "img/raki2.jpg",
+      "Beylerbeyi Göbek": "img/raki3.jpg",
+      "Efes Pilsen": "img/bira.jpg",
+      "Efes Malt": "img/bira2.jpg",
+      "Bomonti Filtresiz": "img/bira3.jpg",
+      "Corona": "img/corona.jpg",
+      "Narince": "img/beyaz.jpg",
+      "Sauvignon Blanc": "img/beyaz.jpg",
+      "Çalkarası": "img/rose.jpg",
+      "Kalecik Karası": "img/kirmizi.jpg",
+      "Öküzgözü & Boğazkere": "img/kirmizi2.jpg",
+      "Köpüklü": "img/kopuk.jpg"
+    };
+
+    function watch(node) {
+      node.classList.add("reveal");
+      return node;
+    }
+
+    function appendRow(section, item, index, feature) {
+      const row = watch(el("article", feature ? "item feature" : "item"));
+      row.style.animationDelay = (index % 6) * 50 + "ms";
+      const thumb = el("div", "thumb");
+      const img = document.createElement("img");
+      img.src = PHOTO[item.name];
+      img.alt = "";
+      img.loading = "lazy";
+      thumb.appendChild(img);
+      row.appendChild(thumb);
+      const body = el("div", "body");
+      if (feature && item.tag) body.appendChild(el("p", "tag", item.tag));
+      const line = el("div", "line");
+      line.appendChild(el("h3", null, item.name));
+      line.appendChild(el("span", "dots"));
+      line.appendChild(el("p", "price", priceLabel(item.price)));
+      body.appendChild(line);
+      const note = [item.note, item.desc].filter(Boolean).join(" · ");
+      if (note) body.appendChild(el("p", "desc", note));
+      row.appendChild(body);
+      section.appendChild(row);
+    }
+
+    MENU.forEach((cat, index) => {
+      const btn = el("button", null, cat.title);
+      btn.type = "button";
+      btn.dataset.target = cat.id;
+      if (index === 0) btn.setAttribute("aria-current", "true");
+      btn.addEventListener("click", () => {
+        document.getElementById(cat.id).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      nav.appendChild(btn);
+
+      const section = el("section", "section");
+      section.id = cat.id;
+      section.dataset.section = "";
+
+      const head = watch(el("header", "section-head"));
+      head.appendChild(el("h2", null, cat.title));
+      head.appendChild(el("i"));
+      head.appendChild(el("p", null, cat.kicker));
+      section.appendChild(head);
+
+      appendRow(section, cat.featured, 0, true);
+
+      function appendItems(items) {
+        items.forEach((item, index) => appendRow(section, item, index + 1, false));
+      }
+
+      if (cat.items) appendItems(cat.items);
+      if (cat.groups) {
+        cat.groups.forEach((group) => {
+          section.appendChild(watch(el("p", "group", group.title)));
+          appendItems(group.items);
+        });
+      }
+
+      root.appendChild(section);
+    });
+
+    if (!SAMPLE) {
+      const note = document.querySelector(".note");
+      if (note) note.remove();
+    }
+
+    const buttons = [...nav.querySelectorAll("button")];
+    const sections = [...document.querySelectorAll("[data-section]")];
+
+    function setActive(id) {
+      buttons.forEach((btn) => {
+        const on = btn.dataset.target === id;
+        if (on) btn.setAttribute("aria-current", "true");
+        else btn.removeAttribute("aria-current");
+      });
+      const current = buttons.find((btn) => btn.dataset.target === id);
+      if (!current) return;
+      const left = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+      nav.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: "-30% 0px -55% 0px", threshold: 0.01 });
+
+    sections.forEach((section) => observer.observe(section));
+
+    const revealer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        revealer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+    document.querySelectorAll(".reveal").forEach((node) => revealer.observe(node));
+
+  </script>
+</body>
+</html>
