@@ -121,7 +121,11 @@
       border-bottom-color: var(--gold);
     }
 
-    .section { padding: 34px var(--pad) 6px; scroll-margin-top: 56px; }
+    .section {
+      display: none;
+      padding: 28px var(--pad) 12px;
+    }
+    .section.is-on { display: block; }
     .section-head h2 {
       margin: 0;
       font-family: var(--sans);
@@ -470,7 +474,7 @@
 
     <main class="sheet">
       <div class="menu-wrap">
-        <nav class="nav" id="nav" aria-label="Menü kategorileri"></nav>
+        <nav class="nav" id="nav" role="tablist" aria-label="Menü kategorileri"></nav>
         <div id="menu"></div>
         <footer class="foot">
           <img src="logo-forest.png" alt="">
@@ -2036,16 +2040,19 @@ const MENU = [
     MENU.forEach((cat, index) => {
       const btn = el("button", null, cat.title);
       btn.type = "button";
+      btn.id = "tab-" + cat.id;
       btn.dataset.target = cat.id;
-      if (index === 0) btn.setAttribute("aria-current", "true");
-      btn.addEventListener("click", () => {
-        document.getElementById(cat.id).scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-controls", cat.id);
+      btn.addEventListener("click", () => showCategory(cat.id, true));
       nav.appendChild(btn);
 
       const section = el("section", "section");
       section.id = cat.id;
       section.dataset.section = "";
+      section.setAttribute("role", "tabpanel");
+      section.setAttribute("aria-labelledby", btn.id);
+      section.hidden = true;
 
       const head = watch(el("header", "section-head"));
       head.appendChild(el("h2", null, cat.title));
@@ -2081,32 +2088,46 @@ const MENU = [
     function setActive(id) {
       buttons.forEach((btn) => {
         const on = btn.dataset.target === id;
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.setAttribute("tabindex", on ? "0" : "-1");
         if (on) btn.setAttribute("aria-current", "true");
         else btn.removeAttribute("aria-current");
       });
       const current = buttons.find((btn) => btn.dataset.target === id);
       if (!current) return;
       const left = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
-      nav.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+      nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
+    function showCategory(id, fromClick) {
+      const next = sections.find((section) => section.id === id) || sections[0];
+      if (!next) return;
+      sections.forEach((section) => {
+        const on = section === next;
+        section.classList.toggle("is-on", on);
+        section.hidden = !on;
       });
-    }, { rootMargin: "-30% 0px -55% 0px", threshold: 0.01 });
-
-    sections.forEach((section) => observer.observe(section));
-
-    const revealer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        revealer.unobserve(entry.target);
+      setActive(next.id);
+      next.querySelectorAll(".reveal").forEach((node) => {
+        node.classList.remove("in");
+        void node.offsetWidth;
+        node.classList.add("in");
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+      if (fromClick) {
+        const y = nav.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+        history.replaceState(null, "", "#" + next.id);
+      }
+    }
 
-    document.querySelectorAll(".reveal").forEach((node) => revealer.observe(node));
+    const wanted = location.hash.replace("#", "");
+    const start = sections.some((section) => section.id === wanted) ? wanted : MENU[0].id;
+    showCategory(start, false);
+
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.replace("#", "");
+      if (id) showCategory(id, false);
+    });
 
   </script>
 </body>
