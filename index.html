@@ -78,6 +78,7 @@
       width: min(168px, 58vw);
       height: auto;
       margin: 0 auto;
+      cursor: pointer;
     }
     .hours {
       margin: 10px 0 0;
@@ -390,7 +391,8 @@
       place-items: center;
       overflow: hidden;
     }
-    body.opening-on { overflow: hidden; }
+    body.opening-on,
+    body.index-on { overflow: hidden; }
     .opening.done { animation: lift 0.75s ease forwards; }
     @keyframes lift { to { transform: translateY(-105%); } }
 
@@ -444,11 +446,85 @@
       text-transform: uppercase;
     }
 
+    .index {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) var(--pad) calc(32px + env(safe-area-inset-bottom, 0px));
+      background: var(--night);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .index[hidden] { display: none; }
+    .index.leave { animation: lift 0.7s ease forwards; }
+    .index-logo {
+      width: min(168px, 52vw);
+      height: auto;
+      margin: 0 auto 8px;
+      opacity: 0;
+    }
+    .index-hours {
+      margin: 0 0 28px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(201, 166, 107, 0.7);
+      opacity: 0;
+    }
+    .index.is-in .index-logo { animation: appear 0.55s ease forwards; }
+    .index.is-in .index-hours { animation: appear 0.55s ease 0.12s forwards; }
+    .index-list {
+      width: min(100%, 420px);
+      margin: 0 auto;
+    }
+    .index-item {
+      display: block;
+      width: 100%;
+      padding: 14px 0 12px;
+      border-bottom: 1px solid rgba(201, 166, 107, 0.28);
+      text-align: left;
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .index-item:first-child { border-top: 1px solid rgba(201, 166, 107, 0.28); }
+    .index.is-in .index-item {
+      animation: rise 0.6s cubic-bezier(.16, .84, .32, 1) forwards;
+    }
+    .index-item .name {
+      display: block;
+      font-size: clamp(1.55rem, 6.6vw, 2.05rem);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--bone);
+    }
+    .index-item .kicker {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    @media (max-height: 700px) {
+      .index { justify-content: flex-start; }
+      .index-item { padding: 11px 0 9px; }
+      .index-item .name { font-size: clamp(1.35rem, 5.6vw, 1.75rem); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal, .thumb img { opacity: 1; transform: none; animation: none; }
+      .reveal, .thumb img, .index-item, .index-logo, .index-hours { opacity: 1; transform: none; animation: none; }
       .section-head i { transform: none; }
       .opening { display: none; }
+      .index.leave { animation: none; }
     }
   </style>
 </head>
@@ -463,6 +539,11 @@
       <img class="opening-logo" src="logo-gold.png" alt="Şelale Garden">
     </div>
     <button class="opening-skip" type="button" id="opening-skip">Geç</button>
+  </div>
+  <div class="index" id="index">
+    <img class="index-logo" src="logo-gold.png" alt="Şelale Garden">
+    <p class="index-hours">Her gün 08:00 — 00:00</p>
+    <div class="index-list" id="index-list"></div>
   </div>
   <div class="page">
     <header class="mast">
@@ -492,6 +573,7 @@
       var root = document.getElementById("opening");
       if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         if (root) root.remove();
+        window.dispatchEvent(new Event("openingdone"));
         return;
       }
       document.body.classList.add("opening-on");
@@ -525,6 +607,7 @@
         if (event.target !== root) return;
         document.body.classList.remove("opening-on");
         root.remove();
+        window.dispatchEvent(new Event("openingdone"));
       });
       document.getElementById("opening-skip").addEventListener("click", function (event) {
         event.stopPropagation();
@@ -2084,6 +2167,19 @@ const MENU = [
 
     const buttons = [...nav.querySelectorAll("button")];
     const sections = [...document.querySelectorAll("[data-section]")];
+    const index = document.getElementById("index");
+    const indexList = document.getElementById("index-list");
+    let skipIndex = sections.some((section) => section.id === location.hash.replace("#", ""));
+
+    MENU.forEach((cat, i) => {
+      const btn = el("button", "index-item");
+      btn.type = "button";
+      btn.appendChild(el("span", "name", cat.title));
+      btn.appendChild(el("span", "kicker", cat.kicker));
+      btn.style.animationDelay = (180 + i * 85) + "ms";
+      btn.addEventListener("click", () => pickCategory(cat.id));
+      indexList.appendChild(btn);
+    });
 
     function setActive(id) {
       buttons.forEach((btn) => {
@@ -2120,14 +2216,63 @@ const MENU = [
       }
     }
 
+    function closeIndex() {
+      if (!index || index.hidden || index.classList.contains("leave")) return;
+      document.body.classList.remove("index-on");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        index.hidden = true;
+        index.classList.remove("is-in", "leave");
+        return;
+      }
+      index.classList.add("leave");
+      index.addEventListener("animationend", function onLift(event) {
+        if (event.target !== index) return;
+        index.hidden = true;
+        index.classList.remove("leave", "is-in");
+        index.removeEventListener("animationend", onLift);
+      });
+    }
+
+    function revealIndex() {
+      if (!index || skipIndex) return;
+      index.hidden = false;
+      document.body.classList.add("index-on");
+      index.classList.remove("leave");
+      void index.offsetWidth;
+      index.classList.add("is-in");
+      window.scrollTo(0, 0);
+    }
+
+    function pickCategory(id) {
+      skipIndex = true;
+      showCategory(id, true);
+      closeIndex();
+    }
+
+    function openIndex() {
+      skipIndex = false;
+      history.replaceState(null, "", location.pathname + location.search);
+      revealIndex();
+    }
+
     const wanted = location.hash.replace("#", "");
     const start = sections.some((section) => section.id === wanted) ? wanted : MENU[0].id;
     showCategory(start, false);
+    if (skipIndex) index.hidden = true;
+
+    window.addEventListener("openingdone", revealIndex);
+    if (!document.getElementById("opening")) revealIndex();
 
     window.addEventListener("hashchange", () => {
       const id = location.hash.replace("#", "");
-      if (id) showCategory(id, false);
+      if (id) {
+        skipIndex = true;
+        showCategory(id, false);
+        closeIndex();
+      }
     });
+
+    document.querySelector(".mast h1").addEventListener("click", openIndex);
 
   </script>
 </body>
