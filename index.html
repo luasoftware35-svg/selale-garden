@@ -38,8 +38,6 @@
       --line: rgba(15, 43, 34, 0.12);
       --sans: "Amsi Pro", sans-serif;
       --pad: clamp(16px, 5.2vw, 24px);
-      --thumb: 56px;
-      --thumb-lg: 64px;
     }
 
     * { box-sizing: border-box; }
@@ -220,35 +218,12 @@
     }
 
     .item {
-      display: grid;
-      grid-template-columns: var(--thumb) minmax(0, 1fr);
-      gap: 12px;
-      align-items: center;
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--line);
     }
-    .item.feature { grid-template-columns: var(--thumb-lg) minmax(0, 1fr); }
     .item .body { min-width: 0; }
-    .thumb {
-      width: var(--thumb);
-      height: var(--thumb);
-      overflow: hidden;
-      background: #e6dfd2;
-    }
-    .item.feature .thumb { width: var(--thumb-lg); height: var(--thumb-lg); }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.16);
-    }
-    .item.in .thumb img { animation: settle 1.15s ease forwards; }
-    @keyframes settle {
-      from { transform: scale(1.16); }
-      to { transform: scale(1); }
-    }
     .item .tag {
-      margin: 0 0 2px;
+      margin: 0 0 4px;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.14em;
@@ -256,21 +231,27 @@
       color: var(--gold);
     }
     .line {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      display: flex;
       align-items: baseline;
-      column-gap: 10px;
+      gap: 8px;
     }
     .line h3 {
       margin: 0;
       min-width: 0;
+      flex: 0 1 auto;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 400;
       letter-spacing: 0.01em;
-      line-height: 1.2;
+      line-height: 1.25;
       overflow-wrap: break-word;
     }
-    .dots { display: none; }
+    .dots {
+      display: block;
+      flex: 1;
+      min-width: 16px;
+      border-bottom: 1px dotted var(--gold);
+      transform: translateY(-4px);
+    }
     .line .price {
       margin: 0;
       font-weight: 600;
@@ -287,22 +268,20 @@
       color: var(--muted);
       overflow-wrap: break-word;
     }
-    .item:has(.sizes) { align-items: start; }
-    .item:has(.sizes) .thumb { margin-top: 2px; }
     .sizes {
       margin: 8px 0 0;
       display: grid;
-      gap: 6px;
+      gap: 5px;
     }
     .size {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      display: flex;
       align-items: baseline;
-      column-gap: 10px;
+      gap: 8px;
     }
     .size .label {
+      flex: 0 1 auto;
       font-size: 14px;
-      font-weight: 400;
+      font-weight: 300;
       color: var(--forest);
     }
     .size .price {
@@ -341,25 +320,7 @@
     .note { color: var(--copper); }
 
     @media (min-width: 380px) {
-      :root { --thumb: 64px; --thumb-lg: 76px; }
-      .line {
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-      }
-      .line h3 { flex: 0 1 auto; }
-      .dots {
-        display: block;
-        flex: 1;
-        min-width: 16px;
-        border-bottom: 1px dotted var(--gold);
-        transform: translateY(-4px);
-      }
-      .size {
-        display: flex;
-        gap: 8px;
-      }
-      .size .label { flex: 0 1 auto; }
+      .line h3 { font-size: 16px; }
     }
 
     @media (min-width: 900px) {
@@ -521,7 +482,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal, .thumb img, .index-item, .index-logo, .index-hours { opacity: 1; transform: none; animation: none; }
+      .reveal, .index-item, .index-logo, .index-hours { opacity: 1; transform: none; animation: none; }
       .section-head i { transform: none; }
       .opening { display: none; }
       .index.leave { animation: none; }
@@ -629,53 +590,36 @@ const MENU = [
     "featured": {
       "tag": "Evin klasiği",
       "name": "Serpme Kahvaltı",
-      "note": "",
-      "desc": "",
-      "price": "600",
-      "photo": "img/serpme.jpg"
+      "price": "600"
     },
     "items": [
       {
         "name": "Menemen",
-        "desc": "",
-        "price": "300",
-        "photo": "img/menemen.jpg"
+        "price": "300"
       },
       {
         "name": "Sucuklu Yumurta",
-        "desc": "",
-        "price": "400",
-        "photo": "img/sucuk.jpg"
+        "price": "400"
       },
       {
         "name": "Kavurmalı Yumurta",
-        "desc": "",
-        "price": "400",
-        "photo": "img/sucuk.jpg"
+        "price": "400"
       },
       {
         "name": "Sahanda Yumurta",
-        "desc": "",
-        "price": "300",
-        "photo": "img/sahanda.jpg"
+        "price": "300"
       },
       {
         "name": "Sahanda Sucuk",
-        "desc": "",
-        "price": "400",
-        "photo": "img/sucuk.jpg"
+        "price": "400"
       },
       {
         "name": "Haşlanmış Yumurta",
-        "desc": "",
-        "price": "50",
-        "photo": "img/omlet.jpg"
+        "price": "50"
       },
       {
         "name": "Kahvaltı Tabağı",
-        "desc": "",
-        "price": "350",
-        "photo": "img/koy.jpg"
+        "price": "350"
       }
     ]
   },
@@ -683,338 +627,247 @@ const MENU = [
     "id": "meze",
     "title": "Meze",
     "kicker": "Masaya ilk",
-    "featured": {
-      "tag": "Klasik",
-      "name": "Haydari",
-      "note": "",
-      "desc": "",
-      "price": "250",
-      "photo": "img/haydari.jpg"
-    },
-    "items": [
+    "groups": [
       {
-        "name": "İstiridye Mantarı",
-        "desc": "",
-        "price": "300",
-        "photo": "img/haydari.jpg"
+        "title": "Soğuk",
+        "items": [
+          {
+            "name": "İstiridye Mantarı",
+            "price": "300"
+          },
+          {
+            "name": "Manço",
+            "price": "250"
+          },
+          {
+            "name": "Girit Ezmesi",
+            "price": "300"
+          },
+          {
+            "name": "Antep Ezme",
+            "price": "250"
+          },
+          {
+            "name": "Acı Gelin",
+            "price": "250"
+          },
+          {
+            "name": "Söğürtme",
+            "price": "300"
+          },
+          {
+            "name": "Rus Salatası",
+            "price": "250"
+          },
+          {
+            "name": "Köpoğlu",
+            "price": "250"
+          },
+          {
+            "name": "Şakşuka",
+            "price": "250"
+          },
+          {
+            "name": "Soslu Patlıcan",
+            "price": "250"
+          },
+          {
+            "name": "Mücver",
+            "price": "250"
+          },
+          {
+            "name": "Ezine Peyniri",
+            "price": "100"
+          },
+          {
+            "name": "Antalya Piyazı",
+            "price": "250"
+          },
+          {
+            "name": "Karışık Turşu",
+            "price": "250"
+          },
+          {
+            "name": "Ankara Çubuk Turşu",
+            "price": "250"
+          },
+          {
+            "name": "Kısır",
+            "price": "250"
+          },
+          {
+            "name": "Patlıcan Muammara",
+            "price": "250"
+          },
+          {
+            "name": "Çıtır Bamya",
+            "price": "300"
+          },
+          {
+            "name": "Humus",
+            "price": "250"
+          },
+          {
+            "name": "Kaya Kuru",
+            "price": "250"
+          },
+          {
+            "name": "Gelin Turşusu",
+            "price": "250"
+          },
+          {
+            "name": "Izgara Çoban Peyniri",
+            "price": "250"
+          }
+        ]
       },
       {
-        "name": "Manço",
-        "desc": "",
-        "price": "250",
-        "photo": "img/atom.jpg"
+        "title": "Yoğurtlu",
+        "items": [
+          {
+            "tag": "Klasik",
+            "name": "Haydari",
+            "price": "250"
+          },
+          {
+            "name": "Kuru Cacık",
+            "price": "250"
+          },
+          {
+            "name": "Pembe Sultan",
+            "price": "250"
+          },
+          {
+            "name": "Atom",
+            "price": "300"
+          },
+          {
+            "name": "Kale Biber Tatarı",
+            "price": "300"
+          },
+          {
+            "name": "Yoğurtlu Semizotu",
+            "price": "250"
+          },
+          {
+            "name": "Havuç Tarator",
+            "price": "250"
+          },
+          {
+            "name": "Yanık Yoğurt",
+            "price": "250"
+          },
+          {
+            "name": "Süzme Yoğurt",
+            "price": "250"
+          }
+        ]
       },
       {
-        "name": "Girit Ezmesi",
-        "desc": "",
-        "price": "300",
-        "photo": "img/enginar.jpg"
+        "title": "Zeytinyağlı",
+        "items": [
+          {
+            "name": "Ekşili Mantar",
+            "price": "300"
+          },
+          {
+            "name": "Pancar",
+            "price": "250"
+          },
+          {
+            "name": "Ot Kavurma",
+            "price": "300"
+          },
+          {
+            "name": "Tereyağlı Patlıcan",
+            "price": "300"
+          },
+          {
+            "name": "Tereyağlı İstiridye Mantarı",
+            "price": "300"
+          },
+          {
+            "name": "Siirt Sarma",
+            "price": "300"
+          },
+          {
+            "name": "Yaprak Sarma",
+            "price": "300"
+          },
+          {
+            "name": "Deniz Börülcesi",
+            "price": "300"
+          },
+          {
+            "name": "Domates Kurusu",
+            "price": "250"
+          },
+          {
+            "name": "Zeytin Kırma",
+            "price": "300"
+          },
+          {
+            "name": "Köz Biber",
+            "price": "250"
+          },
+          {
+            "name": "Ekşili Brokoli",
+            "price": "250"
+          },
+          {
+            "name": "Fava",
+            "price": "250"
+          },
+          {
+            "name": "Enginar Kalbi",
+            "price": "300"
+          },
+          {
+            "name": "Çanak Enginar",
+            "price": "300"
+          },
+          {
+            "name": "Avokado Salatası",
+            "price": "300"
+          },
+          {
+            "name": "Ekşili Soğan",
+            "price": "250"
+          },
+          {
+            "name": "Ekşili Fasulye",
+            "price": "250"
+          }
+        ]
       },
       {
-        "name": "Antep Ezme",
-        "desc": "",
-        "price": "250",
-        "photo": "img/bahce.jpg"
-      },
-      {
-        "name": "Kuru Cacık",
-        "desc": "",
-        "price": "250",
-        "photo": "img/roka.jpg"
-      },
-      {
-        "name": "Ekşili Mantar",
-        "desc": "",
-        "price": "300",
-        "photo": "img/sigara.jpg"
-      },
-      {
-        "name": "Acı Gelin",
-        "desc": "",
-        "price": "250",
-        "photo": "img/pacanga.jpg"
-      },
-      {
-        "name": "Pancar",
-        "desc": "",
-        "price": "250",
-        "photo": "img/begendi.jpg"
-      },
-      {
-        "name": "Pembe Sultan",
-        "desc": "",
-        "price": "250",
-        "photo": "img/haydari.jpg"
-      },
-      {
-        "name": "Atom",
-        "desc": "",
-        "price": "300",
-        "photo": "img/atom.jpg"
-      },
-      {
-        "name": "Kale Biber Tatarı",
-        "desc": "",
-        "price": "300",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Yoğurtlu Semizotu",
-        "desc": "",
-        "price": "250",
-        "photo": "img/bahce.jpg"
-      },
-      {
-        "name": "Ot Kavurma",
-        "desc": "",
-        "price": "300",
-        "photo": "img/roka.jpg"
-      },
-      {
-        "name": "Tereyağlı Patlıcan",
-        "desc": "",
-        "price": "300",
-        "photo": "img/sigara.jpg"
-      },
-      {
-        "name": "Tereyağlı İstiridye Mantarı",
-        "desc": "",
-        "price": "300",
-        "photo": "img/pacanga.jpg"
-      },
-      {
-        "name": "Söğürtme",
-        "desc": "",
-        "price": "300",
-        "photo": "img/begendi.jpg"
-      },
-      {
-        "name": "Rus Salatası",
-        "desc": "",
-        "price": "250",
-        "photo": "img/haydari.jpg"
-      },
-      {
-        "name": "Çiğ Köfte",
-        "desc": "",
-        "price": "250",
-        "photo": "img/atom.jpg"
-      },
-      {
-        "name": "Siirt Sarma",
-        "desc": "",
-        "price": "300",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Yaprak Sarma",
-        "desc": "",
-        "price": "300",
-        "photo": "img/bahce.jpg"
-      },
-      {
-        "name": "Köpoğlu",
-        "desc": "",
-        "price": "250",
-        "photo": "img/roka.jpg"
-      },
-      {
-        "name": "Şakşuka",
-        "desc": "",
-        "price": "250",
-        "photo": "img/sigara.jpg"
-      },
-      {
-        "name": "Soslu Patlıcan",
-        "desc": "",
-        "price": "250",
-        "photo": "img/pacanga.jpg"
-      },
-      {
-        "name": "Mücver",
-        "desc": "",
-        "price": "250",
-        "photo": "img/begendi.jpg"
-      },
-      {
-        "name": "Deniz Börülcesi",
-        "desc": "",
-        "price": "300",
-        "photo": "img/haydari.jpg"
-      },
-      {
-        "name": "Domates Kurusu",
-        "desc": "",
-        "price": "250",
-        "photo": "img/atom.jpg"
-      },
-      {
-        "name": "Zeytin Kırma",
-        "desc": "",
-        "price": "300",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Köz Biber",
-        "desc": "",
-        "price": "250",
-        "photo": "img/bahce.jpg"
-      },
-      {
-        "name": "Havuç Tarator",
-        "desc": "",
-        "price": "250",
-        "photo": "img/roka.jpg"
-      },
-      {
-        "name": "Ezine Peyniri",
-        "desc": "",
-        "price": "100",
-        "photo": "img/sigara.jpg"
-      },
-      {
-        "name": "Antalya Piyazı",
-        "desc": "",
-        "price": "250",
-        "photo": "img/pacanga.jpg"
-      },
-      {
-        "name": "Karışık Turşu",
-        "desc": "",
-        "price": "250",
-        "photo": "img/begendi.jpg"
-      },
-      {
-        "name": "Ankara Çubuk Turşu",
-        "desc": "",
-        "price": "250",
-        "photo": "img/haydari.jpg"
-      },
-      {
-        "name": "Kısır",
-        "desc": "",
-        "price": "250",
-        "photo": "img/atom.jpg"
-      },
-      {
-        "name": "Ekşili Dil",
-        "desc": "",
-        "price": "300",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Ekşili Beyin",
-        "desc": "",
-        "price": "300",
-        "photo": "img/bahce.jpg"
-      },
-      {
-        "name": "Beyin Söğüş",
-        "desc": "",
-        "price": "300",
-        "photo": "img/roka.jpg"
-      },
-      {
-        "name": "Arnavut Ciğeri",
-        "desc": "",
-        "price": "300",
-        "photo": "img/sigara.jpg"
-      },
-      {
-        "name": "Patlıcan Muammara",
-        "desc": "",
-        "price": "250",
-        "photo": "img/pacanga.jpg"
-      },
-      {
-        "name": "Çıtır Bamya",
-        "desc": "",
-        "price": "300",
-        "photo": "img/begendi.jpg"
-      },
-      {
-        "name": "Ekşili Brokoli",
-        "desc": "",
-        "price": "250",
-        "photo": "img/haydari.jpg"
-      },
-      {
-        "name": "Pastırmalı Humus",
-        "desc": "",
-        "price": "300",
-        "photo": "img/atom.jpg"
-      },
-      {
-        "name": "Humus",
-        "desc": "",
-        "price": "250",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Kaya Kuru",
-        "desc": "",
-        "price": "250",
-        "photo": "img/bahce.jpg"
-      },
-      {
-        "name": "Fava",
-        "desc": "",
-        "price": "250",
-        "photo": "img/roka.jpg"
-      },
-      {
-        "name": "Enginar Kalbi",
-        "desc": "",
-        "price": "300",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Çanak Enginar",
-        "desc": "",
-        "price": "300",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Yanık Yoğurt",
-        "desc": "",
-        "price": "250",
-        "photo": "img/begendi.jpg"
-      },
-      {
-        "name": "Süzme Yoğurt",
-        "desc": "",
-        "price": "250",
-        "photo": "img/haydari.jpg"
-      },
-      {
-        "name": "Avokado Salatası",
-        "desc": "",
-        "price": "300",
-        "photo": "img/atom.jpg"
-      },
-      {
-        "name": "Ekşili Soğan",
-        "desc": "",
-        "price": "250",
-        "photo": "img/enginar.jpg"
-      },
-      {
-        "name": "Gelin Turşusu",
-        "desc": "",
-        "price": "250",
-        "photo": "img/bahce.jpg"
-      },
-      {
-        "name": "Ekşili Fasulye",
-        "desc": "",
-        "price": "250",
-        "photo": "img/roka.jpg"
-      },
-      {
-        "name": "Izgara Çoban Peyniri",
-        "desc": "",
-        "price": "250",
-        "photo": "img/sigara.jpg"
+        "title": "Et",
+        "items": [
+          {
+            "name": "Çiğ Köfte",
+            "price": "250"
+          },
+          {
+            "name": "Ekşili Dil",
+            "price": "300"
+          },
+          {
+            "name": "Ekşili Beyin",
+            "price": "300"
+          },
+          {
+            "name": "Beyin Söğüş",
+            "price": "300"
+          },
+          {
+            "name": "Arnavut Ciğeri",
+            "price": "300"
+          },
+          {
+            "name": "Pastırmalı Humus",
+            "price": "300"
+          }
+        ]
       }
     ]
   },
@@ -1025,17 +878,12 @@ const MENU = [
     "featured": {
       "tag": "Denizden",
       "name": "Karides Tava",
-      "note": "",
-      "desc": "",
-      "price": "800",
-      "photo": "img/karides.jpg"
+      "price": "800"
     },
     "items": [
       {
         "name": "Saç Kavurma",
-        "desc": "",
         "price": "900",
-        "photo": "img/karides.jpg",
         "sizes": [
           {
             "label": "Porsiyon",
@@ -1049,9 +897,7 @@ const MENU = [
       },
       {
         "name": "Çoban Kavurma",
-        "desc": "",
         "price": "900",
-        "photo": "img/kalamar.jpg",
         "sizes": [
           {
             "label": "Porsiyon",
@@ -1065,9 +911,7 @@ const MENU = [
       },
       {
         "name": "Tavuk Sote",
-        "desc": "",
         "price": "600",
-        "photo": "img/tavuk.jpg",
         "sizes": [
           {
             "label": "Porsiyon",
@@ -1081,9 +925,7 @@ const MENU = [
       },
       {
         "name": "Limonlu Kurban Kavurma",
-        "desc": "",
         "price": "950",
-        "photo": "img/sigara.jpg",
         "sizes": [
           {
             "label": "Porsiyon",
@@ -1097,63 +939,43 @@ const MENU = [
       },
       {
         "name": "Kaşarlı Mantar",
-        "desc": "",
-        "price": "500",
-        "photo": "img/antrikot.jpg"
+        "price": "500"
       },
       {
         "name": "Tereyağlı Bonfile Tava",
-        "desc": "",
-        "price": "900",
-        "photo": "img/tavuk.jpg"
+        "price": "900"
       },
       {
         "name": "Tereyağlı Ciğer Tava",
-        "desc": "",
-        "price": "500",
-        "photo": "img/kuzu.jpg"
+        "price": "500"
       },
       {
         "name": "Paçanga Böreği",
-        "desc": "",
-        "price": "150",
-        "photo": "img/pacanga.jpg"
+        "price": "150"
       },
       {
         "name": "Cips",
-        "desc": "",
-        "price": "350",
-        "photo": "img/karides.jpg"
+        "price": "350"
       },
       {
         "name": "Köy Kızartması",
-        "desc": "",
-        "price": "500",
-        "photo": "img/kalamar.jpg"
+        "price": "500"
       },
       {
         "name": "Sigara Böreği",
-        "desc": "",
-        "price": "300",
-        "photo": "img/sigara.jpg"
+        "price": "300"
       },
       {
         "name": "Tereyağlı Beyin",
-        "desc": "",
-        "price": "500",
-        "photo": "img/sigara.jpg"
+        "price": "500"
       },
       {
         "name": "Tereyağlı Dil",
-        "desc": "",
-        "price": "500",
-        "photo": "img/antrikot.jpg"
+        "price": "500"
       },
       {
         "name": "Kalamar Tava",
-        "desc": "",
-        "price": "800",
-        "photo": "img/kalamar.jpg"
+        "price": "800"
       }
     ]
   },
@@ -1164,9 +986,7 @@ const MENU = [
     "items": [
       {
         "name": "Çoban Salata",
-        "desc": "",
         "price": "100",
-        "photo": "img/roka.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1180,9 +1000,7 @@ const MENU = [
       },
       {
         "name": "Mevsim Salata",
-        "desc": "",
         "price": "100",
-        "photo": "img/bahce.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1196,9 +1014,7 @@ const MENU = [
       },
       {
         "name": "Kaşık Salata",
-        "desc": "",
         "price": "100",
-        "photo": "img/enginar.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1212,9 +1028,7 @@ const MENU = [
       },
       {
         "name": "Gavurdağı Salata",
-        "desc": "",
         "price": "100",
-        "photo": "img/roka.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1228,9 +1042,7 @@ const MENU = [
       },
       {
         "name": "Yeşil Salata",
-        "desc": "",
         "price": "100",
-        "photo": "img/bahce.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1244,9 +1056,7 @@ const MENU = [
       },
       {
         "name": "Roka Salatası",
-        "desc": "",
         "price": "100",
-        "photo": "img/roka.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1260,9 +1070,7 @@ const MENU = [
       },
       {
         "name": "Peynirli Roka Salatası",
-        "desc": "",
         "price": "150",
-        "photo": "img/roka.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1276,9 +1084,7 @@ const MENU = [
       },
       {
         "name": "İstanbul Salatası",
-        "desc": "",
         "price": "100",
-        "photo": "img/bahce.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1292,9 +1098,7 @@ const MENU = [
       },
       {
         "name": "Yeşillik Tabağı",
-        "desc": "",
         "price": "150",
-        "photo": "img/enginar.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1315,10 +1119,7 @@ const MENU = [
     "featured": {
       "tag": "Evin kebabı",
       "name": "Denizli Kebabı",
-      "note": "",
-      "desc": "",
       "price": "750",
-      "photo": "img/karisik.jpg",
       "sizes": [
         {
           "label": "1 kişilik",
@@ -1344,9 +1145,7 @@ const MENU = [
         "items": [
           {
             "name": "Adana",
-            "desc": "",
             "price": "700",
-            "photo": "img/adana.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1360,9 +1159,7 @@ const MENU = [
           },
           {
             "name": "Urfa",
-            "desc": "",
             "price": "700",
-            "photo": "img/adana.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1376,9 +1173,7 @@ const MENU = [
           },
           {
             "name": "Köfte",
-            "desc": "",
             "price": "600",
-            "photo": "img/kofte.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1392,9 +1187,7 @@ const MENU = [
           },
           {
             "name": "Çöp Şiş",
-            "desc": "",
             "price": "650",
-            "photo": "img/kuzu.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1408,9 +1201,7 @@ const MENU = [
           },
           {
             "name": "Kuzu Pirzola",
-            "desc": "",
             "price": "950",
-            "photo": "img/pirzola.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1424,9 +1215,7 @@ const MENU = [
           },
           {
             "name": "Böbrek Yatağı",
-            "desc": "",
             "price": "700",
-            "photo": "img/kuzu.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1440,9 +1229,7 @@ const MENU = [
           },
           {
             "name": "Kuzu Külbastı",
-            "desc": "",
             "price": "900",
-            "photo": "img/kuzu.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1456,9 +1243,7 @@ const MENU = [
           },
           {
             "name": "Antrikot",
-            "desc": "",
             "price": "900",
-            "photo": "img/antrikot.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1472,9 +1257,7 @@ const MENU = [
           },
           {
             "name": "Küşleme",
-            "desc": "",
             "price": "800",
-            "photo": "img/kuzu.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1488,9 +1271,7 @@ const MENU = [
           },
           {
             "name": "Beyti Sarma",
-            "desc": "",
             "price": "750",
-            "photo": "img/adana.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1504,9 +1285,7 @@ const MENU = [
           },
           {
             "name": "Dana Bonfile",
-            "desc": "",
             "price": "800",
-            "photo": "img/antrikot.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1520,9 +1299,7 @@ const MENU = [
           },
           {
             "name": "Kuzu Şiş",
-            "desc": "",
             "price": "800",
-            "photo": "img/kuzu.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1541,9 +1318,7 @@ const MENU = [
         "items": [
           {
             "name": "Tavuk Şiş",
-            "desc": "",
             "price": "600",
-            "photo": "img/tavuk.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1557,9 +1332,7 @@ const MENU = [
           },
           {
             "name": "Tavuk Kanat",
-            "desc": "",
             "price": "650",
-            "photo": "img/tavuk.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1573,9 +1346,7 @@ const MENU = [
           },
           {
             "name": "İstanbul Kanat",
-            "desc": "",
             "price": "650",
-            "photo": "img/tavuk.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1589,9 +1360,7 @@ const MENU = [
           },
           {
             "name": "Tavuk Pirzola",
-            "desc": "",
             "price": "600",
-            "photo": "img/tavuk.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1614,17 +1383,12 @@ const MENU = [
     "featured": {
       "tag": "Izgara",
       "name": "Levrek",
-      "note": "",
-      "desc": "",
-      "price": "775",
-      "photo": "img/levrek.jpg"
+      "price": "775"
     },
     "items": [
       {
         "name": "Çupra",
-        "desc": "",
-        "price": "775",
-        "photo": "img/cupra.jpg"
+        "price": "775"
       }
     ]
   },
@@ -1635,10 +1399,7 @@ const MENU = [
     "featured": {
       "tag": "Sıcak",
       "name": "Künefe",
-      "note": "",
-      "desc": "",
-      "price": "400",
-      "photo": "img/kunefe.jpg"
+      "price": "400"
     },
     "groups": [
       {
@@ -1646,21 +1407,15 @@ const MENU = [
         "items": [
           {
             "name": "Kabak Tatlısı",
-            "desc": "",
-            "price": "400",
-            "photo": "img/sutlac.jpg"
+            "price": "400"
           },
           {
             "name": "Katmer",
-            "desc": "",
-            "price": "400",
-            "photo": "img/baklava.jpg"
+            "price": "400"
           },
           {
             "name": "Sıcak Helva",
-            "desc": "",
             "price": "200",
-            "photo": "img/sufle.jpg",
             "sizes": [
               {
                 "label": "Porsiyon",
@@ -1683,33 +1438,23 @@ const MENU = [
         "items": [
           {
             "name": "Kavun",
-            "desc": "",
-            "price": "200",
-            "photo": "img/bahce.jpg"
+            "price": "200"
           },
           {
             "name": "Karpuz",
-            "desc": "",
-            "price": "200",
-            "photo": "img/limonata.jpg"
+            "price": "200"
           },
           {
             "name": "Karpuz Peynir",
-            "desc": "",
-            "price": "300",
-            "photo": "img/portakal.jpg"
+            "price": "300"
           },
           {
             "name": "Kavun Peynir",
-            "desc": "",
-            "price": "300",
-            "photo": "img/bahce.jpg"
+            "price": "300"
           },
           {
             "name": "Meyve Tabağı",
-            "desc": "",
             "price": "300",
-            "photo": "img/limonata.jpg",
             "sizes": [
               {
                 "label": "Küçük",
@@ -1732,9 +1477,7 @@ const MENU = [
     "items": [
       {
         "name": "Nar Suyu",
-        "desc": "",
         "price": "200",
-        "photo": "img/limonata.jpg",
         "sizes": [
           {
             "label": "Bardak",
@@ -1748,39 +1491,27 @@ const MENU = [
       },
       {
         "name": "Ayran",
-        "desc": "",
-        "price": "100",
-        "photo": "img/ayran.jpg"
+        "price": "100"
       },
       {
         "name": "Ice Tea",
-        "desc": "",
-        "price": "150",
-        "photo": "img/limonata.jpg"
+        "price": "150"
       },
       {
         "name": "Zafer Gazoz",
-        "desc": "",
-        "price": "100",
-        "photo": "img/limonata.jpg"
+        "price": "100"
       },
       {
         "name": "Kola",
-        "desc": "",
-        "price": "150",
-        "photo": "img/portakal.jpg"
+        "price": "150"
       },
       {
         "name": "Meyve Suyu",
-        "desc": "",
-        "price": "150",
-        "photo": "img/portakal.jpg"
+        "price": "150"
       },
       {
         "name": "Su",
-        "desc": "",
         "price": "50",
-        "photo": "img/su.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1794,9 +1525,7 @@ const MENU = [
       },
       {
         "name": "Şalgam",
-        "desc": "",
         "price": "150",
-        "photo": "img/maden.jpg",
         "sizes": [
           {
             "label": "Bardak",
@@ -1810,33 +1539,23 @@ const MENU = [
       },
       {
         "name": "Fanta",
-        "desc": "",
-        "price": "150",
-        "photo": "img/limonata.jpg"
+        "price": "150"
       },
       {
         "name": "Sprite",
-        "desc": "",
-        "price": "150",
-        "photo": "img/portakal.jpg"
+        "price": "150"
       },
       {
         "name": "Sade Soda",
-        "desc": "",
-        "price": "50",
-        "photo": "img/maden.jpg"
+        "price": "50"
       },
       {
         "name": "Churchill",
-        "desc": "",
-        "price": "100",
-        "photo": "img/su.jpg"
+        "price": "100"
       },
       {
         "name": "Red Bull",
-        "desc": "",
         "price": "200",
-        "photo": "img/maden.jpg",
         "sizes": [
           {
             "label": "Küçük",
@@ -1850,9 +1569,7 @@ const MENU = [
       },
       {
         "name": "Sıkma Portakal",
-        "desc": "",
-        "price": "150",
-        "photo": "img/portakal.jpg"
+        "price": "150"
       }
     ]
   },
@@ -1863,10 +1580,7 @@ const MENU = [
     "featured": {
       "tag": "Klasik",
       "name": "Yeni Rakı",
-      "note": "",
-      "desc": "",
       "price": "400",
-      "photo": "img/raki.jpg",
       "sizes": [
         {
           "label": "Tek",
@@ -1892,9 +1606,7 @@ const MENU = [
         "items": [
           {
             "name": "Efe Gold",
-            "desc": "",
             "price": "1.100",
-            "photo": "img/raki.jpg",
             "sizes": [
               {
                 "label": "Duble",
@@ -1916,9 +1628,7 @@ const MENU = [
           },
           {
             "name": "Beylerbeyi Göbek",
-            "desc": "",
             "price": "1.100",
-            "photo": "img/raki3.jpg",
             "sizes": [
               {
                 "label": "Duble",
@@ -1940,9 +1650,7 @@ const MENU = [
           },
           {
             "name": "Tekirdağ Altın Seri",
-            "desc": "",
             "price": "1.100",
-            "photo": "img/raki2.jpg",
             "sizes": [
               {
                 "label": "Duble",
@@ -1969,33 +1677,23 @@ const MENU = [
         "items": [
           {
             "name": "Efes Malt",
-            "desc": "",
-            "price": "250",
-            "photo": "img/bira2.jpg"
+            "price": "250"
           },
           {
             "name": "Efes Pilsen",
-            "desc": "",
-            "price": "250",
-            "photo": "img/bira.jpg"
+            "price": "250"
           },
           {
             "name": "Tuborg",
-            "desc": "",
-            "price": "250",
-            "photo": "img/bira3.jpg"
+            "price": "250"
           },
           {
             "name": "Carlsberg",
-            "desc": "",
-            "price": "250",
-            "photo": "img/corona.jpg"
+            "price": "250"
           },
           {
             "name": "Çerez",
-            "desc": "",
-            "price": "200",
-            "photo": "img/bira.jpg"
+            "price": "200"
           }
         ]
       },
@@ -2004,33 +1702,23 @@ const MENU = [
         "items": [
           {
             "name": "Chivas 18",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/sour.jpg"
+            "price": "Sorunuz"
           },
           {
             "name": "Chivas Regal",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/sour.jpg"
+            "price": "Sorunuz"
           },
           {
             "name": "Jack Daniel's",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/sour.jpg"
+            "price": "Sorunuz"
           },
           {
             "name": "Black Label",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/sour.jpg"
+            "price": "Sorunuz"
           },
           {
             "name": "Istanblue Votka",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/emartini.jpg"
+            "price": "Sorunuz"
           }
         ]
       },
@@ -2039,21 +1727,15 @@ const MENU = [
         "items": [
           {
             "name": "Kırmızı Şarap",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/kirmizi.jpg"
+            "price": "Sorunuz"
           },
           {
             "name": "Beyaz Şarap",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/beyaz.jpg"
+            "price": "Sorunuz"
           },
           {
             "name": "Roze Şarap",
-            "desc": "",
-            "price": "Sorunuz",
-            "photo": "img/rose.jpg"
+            "price": "Sorunuz"
           }
         ]
       }
@@ -2085,15 +1767,8 @@ const MENU = [
     function appendRow(section, item, index, feature) {
       const row = watch(el("article", feature ? "item feature" : "item"));
       row.style.animationDelay = (index % 6) * 50 + "ms";
-      const thumb = el("div", "thumb");
-      const img = document.createElement("img");
-      img.src = item.photo || "img/bahce.jpg";
-      img.alt = "";
-      img.loading = "lazy";
-      thumb.appendChild(img);
-      row.appendChild(thumb);
       const body = el("div", "body");
-      if (feature && item.tag) body.appendChild(el("p", "tag", item.tag));
+      if (item.tag) body.appendChild(el("p", "tag", item.tag));
       const sizes = item.sizes;
       const line = el("div", "line");
       line.appendChild(el("h3", null, item.name));
