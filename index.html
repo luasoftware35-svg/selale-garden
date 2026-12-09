@@ -382,7 +382,7 @@
       padding: 56px var(--pad) calc(48px + env(safe-area-inset-bottom, 0px));
       text-align: center;
     }
-    .foot img {
+    .foot .brand {
       width: min(132px, 48vw);
       height: auto;
       margin: 0 auto 40px;
@@ -437,6 +437,15 @@
       font-weight: 300;
       line-height: 1.65;
       color: var(--muted);
+    }
+    .foot .partner {
+      display: inline-flex;
+      margin: 36px auto 0;
+    }
+    .foot .partner img {
+      width: min(168px, 56vw);
+      height: auto;
+      opacity: 0.88;
     }
     .note { color: var(--copper); }
 
@@ -653,7 +662,7 @@
         <nav class="nav" id="nav" role="tablist" aria-label="Menü kategorileri"></nav>
         <div id="menu"></div>
         <footer class="foot">
-          <img src="logo-forest.png" alt="Şelale Garden">
+          <img class="brand" src="logo-forest.png" alt="Şelale Garden">
           <div class="block">
             <p class="label">Adres</p>
             <p class="value">Pınarkent Mahallesi, Cafer Sadık Abalıoğlu Bulvarı No:88A<br>20145 Pamukkale / Denizli</p>
@@ -669,6 +678,9 @@
           <a class="maps" href="https://maps.google.com/?q=P%C4%B1narkent+Mah.+Cafer+Sad%C4%B1k+Abal%C4%B1o%C4%9Flu+Bulvar%C4%B1+No:88A+Pamukkale+Denizli" rel="noopener" target="_blank">Yol tarifi</a>
           <p class="about">Şelale Garden, Denizli’nin Pamukkale ilçesi Pınarkent’te kahvaltı ve akşam yemeği veren bir bahçe restoranıdır. Serpme kahvaltı, meze ve ızgara. Pamukkale’ye Afyon ve Ankara üzerinden gelenler için yolda durulacak bir masa.</p>
           <p class="hint">Siparişinizi garsonumuza söylemeniz yeterli.</p>
+          <a class="partner" href="https://genuadigital.com" rel="noopener" target="_blank">
+            <img src="genua-partner.png" alt="Dijital partner Genua Digital">
+          </a>
         </footer>
       </div>
     </main>
